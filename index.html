@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>هندسة الائتمان المصرفي وتمويل التجارة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Amiri', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 3px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Opening Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      margin-bottom: var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md) 0;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      max-width: 24ch;
+    }
+
+    .title-band .lede {
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 40%, var(--primary));
+    }
+
+    .toc-link {
+      color: color-mix(in srgb, var(--on-primary) 85%, var(--primary));
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+
+    .num-index {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+
+    /* Key Figure Row */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    .figure-delta.positive {
+      color: var(--positive);
+    }
+
+    /* Section Architecture */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Asymmetric Editorial Grid */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .editorial-split.wide-right {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
+    }
+
+    .prose-block {
+      max-width: 65ch;
+    }
+
+    .prose-block p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Charter Buttons & Tabs */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Tags (squared stamp, never pill) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+      padding: 0.15rem var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .stamp-tag.positive {
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .stamp-tag.error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Interactive Credit Spectrum (Section 01) */
+    .credit-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .selector-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .selector-card:hover {
+      background: var(--surface-container);
+    }
+
+    .selector-card.is-active {
+      background: var(--primary-container);
+      border-top: var(--brass-rule);
+      border-color: var(--outline);
+    }
+
+    .selector-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .selector-card p {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Detail Leaf Panel */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .leaf-panel h3, .leaf-panel h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--primary);
+    }
+
+    .leaf-panel h3 {
+      font-size: var(--subhead-size);
+    }
+
+    /* Charter Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    table.charter-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: start;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    table.charter-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.charter-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* 5 C's Interactive SVG Diagram (Section 02) */
+    .five-cs-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .svg-stage {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .c-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    .c-node rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+
+    .c-node:hover rect {
+      fill: var(--surface-container);
+    }
+
+    .c-node.is-active rect {
+      fill: var(--primary);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+
+    .c-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      pointer-events: none;
+    }
+
+    .c-node.is-active text {
+      fill: var(--on-primary);
+    }
+
+    .c-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Character Inquiry List */
+    .inquiry-list {
+      list-style: none;
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .inquiry-item {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm) var(--space-md);
+      align-items: start;
+    }
+
+    .inquiry-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Facilities & Contingent Mechanics (Section 03) */
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .facility-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .facility-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-inline-start: 2px solid var(--outline);
+    }
+
+    .lg-chain {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .lg-step-btn {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      text-align: start;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .lg-step-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .lg-step-btn.is-active {
+      background: var(--primary-container);
+      border-top: var(--brass-rule);
+      border-color: var(--outline);
+    }
+
+    .simulator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    input[type="number"], select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: var(--body-size);
+      width: 100%;
+    }
+
+    select {
+      padding-inline-end: var(--space-xl);
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Callout Notes */
+    .status-note {
+      padding: var(--space-md);
+      border-inline-start: 3px solid var(--outline);
+      background: var(--surface-container-low);
+      box-shadow: var(--leaf-underline);
+    }
+
+    .status-note.positive {
+      border-inline-start-color: var(--positive);
+    }
+
+    .status-note.error {
+      border-inline-start-color: var(--error);
+    }
+
+    /* International Payment Spectrum (Section 05) */
+    .spectrum-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .spectrum-btn {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--data-context);
+      padding: var(--space-md);
+      min-height: 44px;
+      text-align: start;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .spectrum-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .spectrum-btn.is-active {
+      background: var(--primary-container);
+      border-top-color: var(--primary);
+    }
+
+    .risk-meter {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .meter-fill.exporter {
+      background: var(--data-1);
+    }
+
+    .meter-fill.importer {
+      background: var(--data-2);
+    }
+
+    /* Scenario Lab (Section 06) */
+    .scenario-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .scenario-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .scenario-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      text-align: start;
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .option-btn.selected-correct {
+      background: color-mix(in srgb, var(--positive) 12%, var(--surface-container-low));
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .option-btn.selected-wrong {
+      background: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Collapsible secondary info */
+    details.charter-details {
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    details.charter-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive rules */
+    @media (max-width: 860px) {
+      .editorial-split,
+      .editorial-split.wide-right,
+      .five-cs-layout {
+        grid-template-columns: 1fr;
+      }
+      .credit-cards-grid,
+      .lg-chain,
+      .spectrum-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .title-band-inner {
+        padding-inline: 0;
+      }
+      .credit-cards-grid,
+      .lg-chain,
+      .spectrum-bar {
+        grid-template-columns: 1fr;
+      }
+      .input-pair {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        display: block;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-kicker">
+        <i data-lucide="landmark" aria-hidden="true" width="16" height="16"></i>
+        <span>مرجع تفاعلي في مبادئ الائتمان، الحسابات المصرفية، وتمويل التجارة الخارجية</span>
+      </div>
+      <h1>هندسة الائتمان المصرفي وتمويل التجارة</h1>
+      <p class="lede">
+        كيف ينتقل التمويل من الثقة الاجتماعية غير الموثقة إلى قرار ائتماني علمي محكوم بالضوابط والمستندات، وكيف تُصمَّم التسهيلات النقدية والالتزامات العرضية وأدوات الدفع الدولية لحماية الدائن واستدامة النشاط.
+      </p>
+      <nav class="toc-nav" aria-label="فهرس الأقسام">
+        <a class="toc-link" href="#sec-patterns"><span class="num-index">01</span> أنماط الائتمان</a>
+        <a class="toc-link" href="#sec-5cs"><span class="num-index">02</span> معايير الجدارة</a>
+        <a class="toc-link" href="#sec-facilities"><span class="num-index">03</span> التسهيلات والضمانات</a>
+        <a class="toc-link" href="#sec-liquidity"><span class="num-index">04</span> الشهادات والأوراق التجارية</a>
+        <a class="toc-link" href="#sec-trade"><span class="num-index">05</span> مدفوعات التجارة الدولية</a>
+        <a class="toc-link" href="#sec-lab"><span class="num-index">06</span> مختبر القرار الائتماني</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Headline Statement Figures -->
+    <section aria-label="مؤشرات مرجعية من المادة التدريبية">
+      <div class="figure-grid">
+        <article class="figure-card">
+          <span class="figure-label">أنماط التمويل الائتماني</span>
+          <div class="figure-value tabular">3 أنماط</div>
+          <div class="figure-delta">الشخصي، التجاري، والمصرفي الممنهج</div>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">معايير الجدارة الائتمانية</span>
+          <div class="figure-value tabular"><bdi dir="ltr">5 C’s</bdi></div>
+          <div class="figure-delta positive">تبدأ بدراسة الشخصية والتحري الميداني</div>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">التمويل بضمان شهادات الإيداع</span>
+          <div class="figure-value tabular">حتى 90%</div>
+          <div class="figure-delta">بسعر فائدة أعلى بـ <bdi dir="ltr">+2%</bdi> من المستحق</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 01: Credit Patterns -->
+    <section id="sec-patterns" class="narrative-section reveal-on-scroll">
+      <div class="section-head">
+        <div class="section-kicker"><span class="num-index">01</span> تطور الثقة الائتمانية</div>
+        <h2>الائتمان المصرفي يُلغي الاعتبار الشخصي ويستبدله بالمنهج العلمي والمعلومات الموثقة</h2>
+        <p class="section-sub">
+          لا تتشابه جميع صور الائتمان في أساسها أو توثيقها؛ فكلما اتسع نطاق التمويل وزادت مخاطر السداد، تراجع الأثر الشخصي لصالح المستندات والتحليل الموضوعي.
+        </p>
+      </div>
+
+      <div class="credit-cards-grid" role="tablist" aria-label="أنماط الائتمان الثلاثة">
+        <button type="button" class="selector-card is-active" id="btn-credit-personal" onclick="selectCreditPattern('personal')" aria-pressed="true">
+          <span class="num-index">النمط الأول</span>
+          <h3>الائتمان الشخصي والاجتماعي</h3>
+          <p>مبالغ محدودة من دون توثيق مكتوب في الغالب</p>
+        </button>
+        <button type="button" class="selector-card" id="btn-credit-commercial" onclick="selectCreditPattern('commercial')" aria-pressed="false">
+          <span class="num-index">النمط الثاني</span>
+          <h3>الائتمان التجاري</h3>
+          <p>يرتكز على السمعة التجارية والكمبيالات الآجلة</p>
+        </button>
+        <button type="button" class="selector-card" id="btn-credit-banking" onclick="selectCreditPattern('banking')" aria-pressed="false">
+          <span class="num-index">النمط الثالث</span>
+          <h3>الائتمان المصرفي</h3>
+          <p>ثقة مؤسسية محكومة بالغرض والأجل ومصادر السداد</p>
+        </button>
+      </div>
+
+      <div class="editorial-split">
+        <article class="leaf-panel" id="credit-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </article>
+
+        <aside class="table-wrap" aria-label="مقارنة سريعة بين أنماط الائتمان">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>الائتمان الشخصي</th>
+                <th>الائتمان التجاري</th>
+                <th>الائتمان المصرفي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>الاعتبار الشخصي</td>
+                <td>أساسي ومؤثر</td>
+                <td>منتفٍ تماماً</td>
+                <td>منتفٍ تماماً</td>
+              </tr>
+              <tr>
+                <td>الأساس التقييمي</td>
+                <td>روابط اجتماعية</td>
+                <td>السمعة التجارية (<bdi dir="ltr">Good Will</bdi>)</td>
+                <td>المنهج العلمي ودراسة السوق</td>
+              </tr>
+              <tr>
+                <td>التوثيق</td>
+                <td>غير موثق غالباً</td>
+                <td>عقد مكتوب أو كمبيالة (<bdi dir="ltr">Bill</bdi>)</td>
+                <td>معلومات موثقة وكشوف حسابات رسمية</td>
+              </tr>
+              <tr>
+                <td>محدودية المبلغ</td>
+                <td>محدود وفق الظروف الشخصية</td>
+                <td>مرتبط بحجم التعامل السابق</td>
+                <td>محكوم بالضوابط ومصادر السداد</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 02: 5 C's & Character Investigation -->
+    <section id="sec-5cs" class="narrative-section reveal-on-scroll">
+      <div class="section-head">
+        <div class="section-kicker"><span class="num-index">02</span> معايير الجدارة الائتمانية</div>
+        <h2>تقييم الشخصية يسبق الأرقام: خمس قنوات ميدانية ورسمية تتحقق من جدارة العميل</h2>
+        <p class="section-sub">
+          يعتمد القرار المصرفي على منظومة المعايير الخمسة (<bdi dir="ltr">5 C’s</bdi>)؛ اختر أي معيار في المخطط لاستعراض دوره في تقييم طالب الائتمان.
+        </p>
+      </div>
+
+      <div class="five-cs-layout">
+        <div class="svg-stage">
+          <svg viewBox="0 0 420 340" width="100%" style="max-width: 420px; height: auto;" role="img" aria-label="مخطط معايير الجدارة الائتمانية الخمسة">
+            <!-- Connecting Brass Spokes -->
+            <line x1="210" y1="170" x2="210" y2="52" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="210" y1="170" x2="345" y2="128" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="210" y1="170" x2="305" y2="285" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="210" y1="170" x2="115" y2="285" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="210" y1="170" x2="75" y2="128" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Center Hub -->
+            <circle cx="210" cy="170" r="48" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+            <text x="210" y="166" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-mono)" font-size="16" font-weight="600">5 C's</text>
+            <text x="210" y="186" text-anchor="middle" fill="var(--outline)" font-family="var(--font-body)" font-size="11">الجدارة الائتمانية</text>
+
+            <!-- Node 1: Character (Top) -->
+            <g class="c-node is-active" id="node-character" onclick="selectFiveC('character')" tabindex="0" role="button" aria-label="الشخصية Character">
+              <rect x="145" y="14" width="130" height="50" rx="2" />
+              <text x="210" y="36" text-anchor="middle" font-size="14" font-weight="700">1. الشخصية</text>
+              <text x="210" y="54" text-anchor="middle" font-size="11" font-family="var(--font-mono)">Character</text>
+            </g>
+
+            <!-- Node 2: Capacity (Right) -->
+            <g class="c-node" id="node-capacity" onclick="selectFiveC('capacity')" tabindex="0" role="button" aria-label="حجم النشاط Capacity">
+              <rect x="285" y="96" width="124" height="50" rx="2" />
+              <text x="347" y="118" text-anchor="middle" font-size="14" font-weight="700">2. حجم النشاط</text>
+              <text x="347" y="136" text-anchor="middle" font-size="11" font-family="var(--font-mono)">Capacity</text>
+            </g>
+
+            <!-- Node 3: Capital (Bottom Right) -->
+            <g class="c-node" id="node-capital" onclick="selectFiveC('capital')" tabindex="0" role="button" aria-label="رأس المال Capital">
+              <rect x="248" y="264" width="122" height="50" rx="2" />
+              <text x="309" y="286" text-anchor="middle" font-size="14" font-weight="700">3. رأس المال</text>
+              <text x="309" y="304" text-anchor="middle" font-size="11" font-family="var(--font-mono)">Capital</text>
+            </g>
+
+            <!-- Node 4: Collaterals (Bottom Left) -->
+            <g class="c-node" id="node-collaterals" onclick="selectFiveC('collaterals')" tabindex="0" role="button" aria-label="الضمانات Collaterals">
+              <rect x="50" y="264" width="122" height="50" rx="2" />
+              <text x="111" y="286" text-anchor="middle" font-size="14" font-weight="700">4. الضمانات</text>
+              <text x="111" y="304" text-anchor="middle" font-size="11" font-family="var(--font-mono)">Collaterals</text>
+            </g>
+
+            <!-- Node 5: Conditions (Left) -->
+            <g class="c-node" id="node-conditions" onclick="selectFiveC('conditions')" tabindex="0" role="button" aria-label="الظروف العامة Conditions">
+              <rect x="11" y="96" width="124" height="50" rx="2" />
+              <text x="73" y="118" text-anchor="middle" font-size="14" font-weight="700">5. الظروف العامة</text>
+              <text x="73" y="136" text-anchor="middle" font-size="11" font-family="var(--font-mono)">Conditions</text>
+            </g>
+          </svg>
+
+          <div class="c-pill-bar" aria-label="تبديل سريع بين المعايير الخمسة">
+            <button type="button" class="btn-secondary is-active" id="pill-character" onclick="selectFiveC('character')">الشخصية</button>
+            <button type="button" class="btn-secondary" id="pill-capacity" onclick="selectFiveC('capacity')">حجم النشاط</button>
+            <button type="button" class="btn-secondary" id="pill-capital" onclick="selectFiveC('capital')">رأس المال</button>
+            <button type="button" class="btn-secondary" id="pill-collaterals" onclick="selectFiveC('collaterals')">الضمانات</button>
+            <button type="button" class="btn-secondary" id="pill-conditions" onclick="selectFiveC('conditions')">الظروف العامة</button>
+          </div>
+        </div>
+
+        <article class="leaf-panel" id="five-c-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 03: Banking Facilities & Contingent Instruments -->
+    <section id="sec-facilities" class="narrative-section reveal-on-scroll">
+      <div class="section-head">
+        <div class="section-kicker"><span class="num-index">03</span> هيكل التسهيلات المصرفية</div>
+        <h2>ليست كل التسهيلات سيولةً نقدية؛ خطابات الضمان والاعتمادات تبيع ثقة البنك لا أمواله</h2>
+        <p class="section-sub">
+          تنقسم التسهيلات المصرفية من حيث نوع الالتزام تجاه العملاء إلى تسهيلات نقدية مباشرة وتسهيلات التزامات عرضية.
+        </p>
+      </div>
+
+      <div class="branch-grid">
+        <article class="leaf-panel">
+          <div class="btn-row" style="justify-content: space-between;">
+            <h3>1. تسهيلات نقدية مباشرة</h3>
+            <span class="stamp-tag"><bdi dir="ltr">Cash Facilities</bdi></span>
+          </div>
+          <p>تمويل نقدي مباشر يضعه البنك تحت تصرف العميل وفق الغرض والأجل المتفق عليهما، وينقسم إلى:</p>
+          <ul class="facility-list">
+            <li>
+              <strong>تسهيلات قصيرة الأجل (<bdi dir="ltr">Short-term Financing</bdi>):</strong>
+              لتغطية احتياجات رأس المال العامل والدورات التشغيلية السريعة.
+            </li>
+            <li>
+              <strong>قروض طويلة ومتوسطة الأجل (<bdi dir="ltr">Long-Medium term Loans</bdi>):</strong>
+              لتمويل التوسعات والأصول والمشروعات الممتدة زمنياً.
+            </li>
+          </ul>
+        </article>
+
+        <article class="leaf-panel">
+          <div class="btn-row" style="justify-content: space-between;">
+            <h3>2. تسهيلات التزامات عرضية</h3>
+            <span class="stamp-tag positive"><bdi dir="ltr">Contingent Liabilities</bdi></span>
+          </div>
+          <p>تعهدات مصرفية لا يخرج فيها النقد فوراً، بل يضمن فيها البنك التزام عميله أمام أطراف أخرى:</p>
+          <ul class="facility-list">
+            <li>
+              <strong>خطابات الاعتمادات المستندية (<bdi dir="ltr">Documentary L/Cs</bdi>):</strong>
+              تشمل الاعتمادات بالاطلاع (<bdi dir="ltr">Sight L/Cs</bdi>)، ومؤجلة السداد (<bdi dir="ltr">Deferred payment L/Cs</bdi>)، إضافة إلى الاعتماد القابل للتحويل والاعتماد غير التراكمي.
+            </li>
+            <li>
+              <strong>خطابات الضمان (<bdi dir="ltr">Letters of Guarantee</bdi>):</strong>
+              تشمل الضمان الابتدائي، والدفعة المقدمة، وحسن الأداء (النهائي)، والضمان المقابل.
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive Stepper: 4 Types of L/Gs -->
+      <article class="leaf-panel">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+          <h3>مراحل خطابات الضمان <bdi dir="ltr">(Letters of Guarantee)</bdi></h3>
+          <span class="stamp-tag">التزام تحت الطلب</span>
+        </div>
+        <p class="section-sub" style="margin-bottom: var(--space-md);">
+          خطاب الضمان تحت الطلب هو تعهد مكتوب يصدره البنك بناءً على طلب عميله (<bdi dir="ltr">Applicant</bdi>) بدفع مبلغ نقدي محدد للمستفيد (<bdi dir="ltr">Beneficiary</bdi>) عند أول طلب، دون الالتفات لأي معارضة من العميل أو غيره، شريطة تقديم المطالبة خلال فترة السريان (<bdi dir="ltr">Validity</bdi>).
+        </p>
+
+        <div class="lg-chain" role="tablist" aria-label="أنواع خطابات الضمان">
+          <button type="button" class="lg-step-btn is-active" id="btn-lg-bid" onclick="selectLgType('bid')" aria-pressed="true">
+            <span class="num-index">01</span>
+            <strong>ابتدائي (<bdi dir="ltr">Bid Bond</bdi>)</strong>
+          </button>
+          <button type="button" class="lg-step-btn" id="btn-lg-advance" onclick="selectLgType('advance')" aria-pressed="false">
+            <span class="num-index">02</span>
+            <strong>دفعة مقدمة (<bdi dir="ltr">Down-payment</bdi>)</strong>
+          </button>
+          <button type="button" class="lg-step-btn" id="btn-lg-performance" onclick="selectLgType('performance')" aria-pressed="false">
+            <span class="num-index">03</span>
+            <strong>حسن أداء (<bdi dir="ltr">Performance</bdi>)</strong>
+          </button>
+          <button type="button" class="lg-step-btn" id="btn-lg-counter" onclick="selectLgType('counter')" aria-pressed="false">
+            <span class="num-index">04</span>
+            <strong>ضمان مقابل (<bdi dir="ltr">Counter L/G</bdi>)</strong>
+          </button>
+        </div>
+
+        <div id="lg-detail-box" class="status-note" style="margin-top: var(--space-md);" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </article>
+
+      <!-- Interactive Simulator: Demand L/G Rule + Transferable L/C -->
+      <div class="editorial-split">
+        <article class="leaf-panel">
+          <h3>مختبر استحقاق خطاب الضمان «تحت الطلب»</h3>
+          <p>تحقق من التزام البنك بالدفع بناءً على القاعدة الحاكمة في خطاب الضمان تحت الطلب:</p>
+          <div class="simulator-grid" style="margin-top: var(--space-md);">
+            <div class="control-group">
+              <label for="lg-validity-select">حالة فترة السريان (<bdi dir="ltr">Validity</bdi>)</label>
+              <select id="lg-validity-select" onchange="evaluateDemandLg()">
+                <option value="valid">المطالبة قُدّمت خلال فترة السريان</option>
+                <option value="expired">المطالبة قُدّمت بعد انتهاء فترة السريان</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="lg-objection-select">موقف العميل طالب الإصدار (<bdi dir="ltr">Applicant</bdi>)</label>
+              <select id="lg-objection-select" onchange="evaluateDemandLg()">
+                <option value="none">لا يوجد اعتراض من العميل</option>
+                <option value="objects">العميل يعترض ويطلب وقف الصرف</option>
+              </select>
+            </div>
+          </div>
+          <div id="lg-demand-result" class="status-note positive" style="margin-top: var(--space-md);" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+
+        <article class="leaf-panel">
+          <h3>الاعتماد القابل للتحويل (<bdi dir="ltr">Transferable L/C</bdi>) وغير التراكمي</h3>
+          <p>
+            يُعد الاعتماد القابل للتحويل أداة محورية للوسطاء الذين يعقدون اتفاقاً مع المشتري وآخر مع البائع (المنتج) دون أن يعرف أي منهما الآخر، مما يتيح للوكيل تحقيق هامش ربح بين سعر المشتري وسعر البائع عبر طلب تحويل الاعتماد إلى المستفيد الثاني.
+          </p>
+          <div class="status-note" style="margin-top: var(--space-md);">
+            <strong>قاعدة الاعتماد غير التراكمي (<bdi dir="ltr">Non-Cumulative</bdi>):</strong>
+            تعني أن أي مبالغ متبقية من شحنة سابقة لا تُؤخذ ولا تُضاف إلى رصيد أي شحنة لاحقة.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 04: CDs, Joint Accounts & Commercial Papers -->
+    <section id="sec-liquidity" class="narrative-section reveal-on-scroll">
+      <div class="section-head">
+        <div class="section-kicker"><span class="num-index">04</span> الودائع، السيولة، وحماية الدائن</div>
+        <h2>شهادات الإيداع والأوراق التجارية: ضوابط التسييل والاقتراض والحماية القانونية</h2>
+        <p class="section-sub">
+          يتكامل نظام الحسابات والودائع مع أدوات الائتمان عبر إتاحة الاقتراض بضمان الشهادات، وتنظيم التوقيع في الحسابات المشتركة، وتسييل الأوراق التجارية قبل استحقاقها.
+        </p>
+      </div>
+
+      <div class="editorial-split wide-right">
+        <div style="display: grid; gap: var(--space-lg);">
+          <!-- Joint Account Interactive Toggle -->
+          <article class="leaf-panel">
+            <h3>ضوابط الحساب المشترك (<bdi dir="ltr">Joint Account</bdi>)</h3>
+            <p>يُفتح الحساب المشترك بواسطة فردين أو أكثر (أقارب، أصحاب، عائلة، أزواج)، ويخضع لمرحلتين متميزتين في التوقيع:</p>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn-secondary is-active" id="btn-joint-open" onclick="selectJointMode('open')">عند فتح الحساب</button>
+              <button type="button" class="btn-secondary" id="btn-joint-together" onclick="selectJointMode('together')">استخدام: مجتمعين</button>
+              <button type="button" class="btn-secondary" id="btn-joint-separate" onclick="selectJointMode('separate')">استخدام: منفردين</button>
+            </div>
+            <div id="joint-mode-box" class="status-note" style="margin-top: var(--space-md);" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <!-- Commercial Papers -->
+          <article class="leaf-panel">
+            <h3>الخصائص العامة للأوراق التجارية وحماية الدائن</h3>
+            <p>
+              تُستخدم الورقة التجارية كوسيلة للائتمان عبر تسييلها نقداً قبل حلول ميعاد استحقاقها مقابل حصول المصارف على نسبة بسيطة من قيمتها، وهو الإجراء المعروف بـ<strong>خصم الأوراق التجارية</strong> الذي يمثل وظيفة رئيسية للمصارف.
+            </p>
+            <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+              ولضمان هذه الوظيفة، شرّعت القوانين في مختلف الدول حماية خاصة للدائن عبر الشدة والصرامة في معاملة الملتزمين بالورقة التجارية، رعايةً لحقوق <strong>الحامل حسن النية</strong>.
+            </p>
+          </article>
+        </div>
+
+        <!-- CD Rules & Borrowing Simulator -->
+        <article class="leaf-panel">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-xs);">
+            <h3>محاكي قواعد شهادات الإيداع والاقتراض بضمانها</h3>
+            <span class="stamp-tag">قيم توضيحية</span>
+          </div>
+          <p style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            أدخل قيماً توضيحية لتطبيق قواعد شهادات الإيداع: حظر الاسترداد قبل 6 أشهر، وحد الاقتراض حتى 90%، وهامش فائدة +2% فوق المستحق.
+          </p>
+
+          <div class="simulator-grid">
+            <div class="control-group">
+              <label for="cd-amount-num">قيمة شهادة الإيداع (مثال توضيحي)</label>
+              <div class="input-pair">
+                <input type="range" id="cd-amount-slider" min="10000" max="1000000" step="10000" value="100000" oninput="syncCdAmountFromSlider(this.value)">
+                <input type="number" id="cd-amount-num" min="1000" max="10000000" step="1000" value="100000" oninput="syncCdAmountFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="cd-rate-num">معدل الفائدة السنوي للشهادة (%)</label>
+              <div class="input-pair">
+                <input type="range" id="cd-rate-slider" min="5" max="30" step="0.5" value="18" oninput="syncCdRateFromSlider(this.value)">
+                <input type="number" id="cd-rate-num" min="1" max="50" step="0.5" value="18" oninput="syncCdRateFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="cd-months-num">عدد الأشهر المنقضية منذ الإيداع</label>
+              <div class="input-pair">
+                <input type="range" id="cd-months-slider" min="1" max="36" step="1" value="8" oninput="syncCdMonthsFromSlider(this.value)">
+                <input type="number" id="cd-months-num" min="1" max="60" step="1" value="8" oninput="syncCdMonthsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="cd-freq-select">دورية إضافة الفائدة ونوعها</label>
+              <select id="cd-freq-select" onchange="updateCdCalculator()">
+                <option value="monthly">شهرياً (فائدة ثابتة أو متغيرة)</option>
+                <option value="quarterly">ربع سنوي (فائدة ثابتة أو متغيرة)</option>
+                <option value="semiannual">نصف سنوي (فائدة ثابتة أو متغيرة)</option>
+                <option value="annual">سنوياً (فائدة ثابتة أو متغيرة)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="figure-grid" style="margin-top: var(--space-lg);">
+            <div class="figure-card">
+              <span class="figure-label">الحد الأقصى للاقتراض بضمان الشهادة (90%)</span>
+              <div class="figure-value tabular" id="cd-max-loan">90,000</div>
+              <div class="figure-delta" id="cd-loan-rate-note">سعر فائدة الاقتراض: 20.0% (+2% فوق المستحق)</div>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">العائد الدوري التقديري للشهادة</span>
+              <div class="figure-value tabular" id="cd-periodic-return">1,500</div>
+              <div class="figure-delta positive" id="cd-freq-note">يُضاف شهرياً</div>
+            </div>
+          </div>
+
+          <div id="cd-redemption-status" class="status-note" style="margin-top: var(--space-md);" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 05: International Trade Payment Methods -->
+    <section id="sec-trade" class="narrative-section reveal-on-scroll">
+      <div class="section-head">
+        <div class="section-kicker"><span class="num-index">05</span> تمويل التجارة الخارجية</div>
+        <h2>طرق الدفع الدولية تعيد توزيع المخاطر بين الدفع المقدم والحساب المفتوح</h2>
+        <p class="section-sub">
+          تتدرج وسائل الدفع في معاملات التجارة الدولية بين طرفي المعادلة (المُصدّر والمستورد)؛ استعرض كل وسيلة لمقارنة موازين المخاطرة ودور المصارف.
+        </p>
+      </div>
+
+      <div class="spectrum-bar" role="tablist" aria-label="طرق الدفع في التجارة الدولية">
+        <button type="button" class="spectrum-btn is-active" id="btn-pay-advance" onclick="selectTradeMethod('advance')" aria-pressed="true">
+          <span class="num-index">01</span>
+          <strong>الدفع المقدم</strong>
+        </button>
+        <button type="button" class="spectrum-btn" id="btn-pay-lc" onclick="selectTradeMethod('lc')" aria-pressed="false">
+          <span class="num-index">02</span>
+          <strong>الاعتمادات المستندية</strong>
+        </button>
+        <button type="button" class="spectrum-btn" id="btn-pay-collection" onclick="selectTradeMethod('collection')" aria-pressed="false">
+          <span class="num-index">03</span>
+          <strong>التحصيلات المستندية</strong>
+        </button>
+        <button type="button" class="spectrum-btn" id="btn-pay-open" onclick="selectTradeMethod('open')" aria-pressed="false">
+          <span class="num-index">04</span>
+          <strong>الحساب المفتوح</strong>
+        </button>
+      </div>
+
+      <div class="editorial-split">
+        <article class="leaf-panel" id="trade-method-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </article>
+
+        <article class="leaf-panel" aria-label="مؤشر توازن المخاطر بين المُصدّر والمستورد">
+          <h3>توازن المخاطر في الوسيلة المختارة</h3>
+          <div class="risk-meter">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="figure-label">مستوى حماية / أمان المُصدّر</span>
+              <span class="tabular" id="exporter-safety-label">مرتفع جداً</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-fill exporter" id="exporter-meter" style="width: 95%;"></div>
+            </div>
+          </div>
+
+          <div class="risk-meter" style="margin-top: var(--space-md);">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="figure-label">مستوى مرونة / أمان المستورد</span>
+              <span class="tabular" id="importer-safety-label">منخفض</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-fill importer" id="importer-meter" style="width: 15%;"></div>
+            </div>
+          </div>
+
+          <details class="charter-details" style="margin-top: var(--space-lg);">
+            <summary>التمييز بين نوعي التحصيلات التجارية</summary>
+            <p style="margin: var(--space-sm) 0 0 0;">
+              تنقسم التحصيلات في التجارة الدولية إلى نوعين: <strong>التحصيل النظيف</strong> (مستندات مالية فقط مثل الكمبيالات والشيكات)، و<strong>التحصيل المستندي</strong> (مستندات تجارية وشحن مصحوبة أو غير مصحوبة بمستندات مالية تُسلَّم عبر المصارف).
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 06: Interactive Credit Decision Lab -->
+    <section id="sec-lab" class="narrative-section reveal-on-scroll">
+      <div class="section-head">
+        <div class="section-kicker"><span class="num-index">06</span> التطبيق العملي</div>
+        <h2>مختبر القرار الائتماني: اختبر استيعابك للقواعد المصرفية</h2>
+        <p class="section-sub">
+          أربعة مواقف مصرفية مستمدة مباشرة من القواعد والضوابط السابقة؛ اختر القرار السليم لتظهر النتيجة والتفسير فوراً.
+        </p>
+      </div>
+
+      <div class="btn-row" style="justify-content: space-between;">
+        <div class="figure-label" id="quiz-score-readout">النتيجة الحالية: 0 من 4 إجابات صحيحة</div>
+        <button type="button" class="btn-secondary" id="btn-reset-quiz" onclick="resetScenarios(this)">إعادة ضبط الاختبار</button>
+      </div>
+
+      <div class="scenario-grid" id="scenario-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <footer class="charter-footer">
+      <div>مادة تفاعلية تعليمية في مبادئ الائتمان المصرفي، الحسابات والودائع، وتمويل التجارة الخارجية.</div>
+      <div>تم إعداد المحتوى استناداً إلى موضوعات الائتمان والحسابات المصرفية وتمويل التجارة الخارجية.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Data definitions using template literals for defensive string safety
+    var creditPatternsData = {
+      personal: {
+        title: `الائتمان الشخصي والاجتماعي`,
+        badge: `غير موثق غالباً`,
+        summary: `يقوم على الروابط الشخصية والاعتبارات الاجتماعية بين الدائن والمدين، ويظل مبلغه محدوداً تبعاً للظروف الشخصية كالمرض أو الوفاة وغيرها.`,
+        points: [
+          `يعتمد على القرابة أو المعرفة الشخصية لا على دراسة ائتمانية.`,
+          `محدودية مبلغ الائتمان تبعاً للظروف الشخصية كالوفاة وغيرها.`,
+          `في الغالب لا يتم توثيق المديونية لاعتبارات اجتماعية.`
+        ]
+      },
+      commercial: {
+        title: `الائتمان التجاري (<bdi dir="ltr">Commercial Credit Facilities</bdi>)`,
+        badge: `السمعة التجارية والكمبيالة`,
+        summary: `تنتفي فيه صفة الرابطة الشخصية والاعتبار الاجتماعي لدى التعامل، ويرتكز على الخبرات المتراكمة عن سابقة التعامل مع المدين وهو ما يُعرف بالسمعة التجارية (<bdi dir="ltr">Good Will</bdi>).`,
+        points: [
+          `انتفاء صفة الرابطة الشخصية والاعتبار الاجتماعي لدى التعامل.`,
+          `لا يستند إلى أسس علمية محددة، بل يرتكن إلى السمعة التجارية لدى ذات الدائن أو دائنين آخرين.`,
+          `غالباً ما يكون موثقاً (<bdi dir="ltr">Documented</bdi>) إما بعقد مكتوب أو بورقة تجارية كالكمبيالة الآجلة السداد (<bdi dir="ltr">Bill</bdi>) التي تستحق مع أجل الدين.`
+        ]
+      },
+      banking: {
+        title: `الائتمان المصرفي (<bdi dir="ltr">Banking Credit</bdi>)`,
+        badge: `المنهج العلمي البحت`,
+        summary: `هو مستوى ثقة البنك في العميل والمشروع بما يسمح بمنحه تسهيلات بنكية لاستخدامها بشروط وضوابط واضحة من حيث الغرض والأجل والتسعير وتحديد مصادر السداد الأساسية والثانوية.`,
+        points: [
+          `استخدام المنهج العلمي البحت (<bdi dir="ltr">Scientific Method</bdi>) في تقييم أوضاع طالبي الاقتراض مع انتفاء الاعتبار الاجتماعي أو الشخصي.`,
+          `الاعتماد الكامل على المعلومات الموثقة (<bdi dir="ltr">Documented Information</bdi>) المتاحة عن المقترضين وأوضاعهم بالسوق.`,
+          `الاعتماد على الكشوفات الرسمية لحركة حسابات طالب التسهيل داخل البنك نفسه أو لدى البنوك الأخرى المتعامل معها.`,
+          `الاعتماد على دراسة متكاملة وتحليل متأنٍ للسوق والصناعة التي يعمل من خلالها العميل.`
+        ]
+      }
+    };
+
+    var fiveCsData = {
+      character: {
+        title: `1. الشخصية (<bdi dir="ltr">Character</bdi>)`,
+        lead: `تُدرس شخصية العميل عبر مركزه الأدبي والاجتماعي، وثقة البنوك والموردين والعملاء، وحرصه على الوفاء بالتزاماته، واستمراريته في مزاولة النشاط لأجل غير محدد لتحديد جدارته الائتمانية (<bdi dir="ltr">Credit worthiness</bdi>).`,
+        channels: [
+          { num: `01`, name: `الموردون`, desc: `التحري عن العميل ونشاطه للتحقق من مدى وفائه بالتزاماته وحجم نشاطه الحقيقي.` },
+          { num: `02`, name: `العملاء وجمهور المستهلكين`, desc: `استطلاع رأيهم للوقوف على تقييم حقيقي للخدمة أو السلعة التي يطرحها بالسوق.` },
+          { num: `03`, name: `بنوك التعامل`, desc: `التحري عن العميل من خلال البنوك التي يتعامل معها.` },
+          { num: `04`, name: `البنك المركزي المصري`, desc: `الحصول على البيان المجمّع لالتزامات العميل عبر التقارير الدورية للإدارة العامة لتجميع مخاطر الائتمان المصرفي.` },
+          { num: `05`, name: `المنافسون بالسوق`, desc: `التعرف على العميل وموقعه الفعلي من خلال منافسيه في نفس القطاع.` }
+        ]
+      },
+      capacity: {
+        title: `2. حجم النشاط والقدرة (<bdi dir="ltr">Capacity</bdi>)`,
+        lead: `يقيس القدرة التشغيلية والمالية للمشروع على توليد الإيرادات والتدفقات النقدية الكافية لسداد أصل التسهيل وعوائده في المواعيد المحددة وفق طبيعة النشاط.`,
+        channels: [
+          { num: `01`, name: `حجم المبيعات والتشغيل`, desc: `مطابقة النشاط الفعلي مع الكشوفات الرسمية لحركة الحسابات المصرفية.` },
+          { num: `02`, name: `مصادر السداد الأساسية`, desc: `التأكد من أن التدفقات التشغيلية للنشاط تغطي التزامات التمويل الممنوح.` }
+        ]
+      },
+      capital: {
+        title: `3. رأس المال (<bdi dir="ltr">Capital</bdi>)`,
+        lead: `يعبّر عن الملاءة المالية للمشروع ومقدار المساهمة الذاتية للملاك مقارنة بحجم التمويل المطلوب، مما يعكس جدية المستثمر وقدرته على امتصاص الصدمات.`,
+        channels: [
+          { num: `01`, name: `القوائم المالية`, desc: `تقييم هيكل التمويل وحقوق الملكية بالاستناد إلى معلومات مالية موثقة.` },
+          { num: `02`, name: `التوازن التمويلي`, desc: `موازنة مساهمة رأس المال مع التسهيلات قصيرة أو طويلة ومتوسطة الأجل.` }
+        ]
+      },
+      collaterals: {
+        title: `4. الضمانات (<bdi dir="ltr">Collaterals</bdi>)`,
+        lead: `تمثل مصادر السداد الثانوية التي يلجأ إليها البنك لتعزيز الجدارة الائتمانية وحماية أمواله في حال تعثر مصادر السداد الأساسية.`,
+        channels: [
+          { num: `01`, name: `الضمانات المالية`, desc: `مثل الاقتراض بضمان شهادات الإيداع المصرفية حتى نسبة 90%.` },
+          { num: `02`, name: `الضمانات التجارية والمستندات`, desc: `مثل الأوراق التجارية المتمتعة بحماية قانونية مشددة للدائن الحامل حسن النية.` }
+        ]
+      },
+      conditions: {
+        title: `5. الظروف العامة (<bdi dir="ltr">Conditions</bdi>)`,
+        lead: `تحليل متأنٍ ومتكامل لبيئة السوق والصناعة التي يعمل بها العميل، واللوائح التنظيمية المؤثرة على استدامة النشاط وأسعاره ومخاطره.`,
+        channels: [
+          { num: `01`, name: `دراسة السوق والصناعة`, desc: `تقييم اتجاهات العرض والطلب والمنافسة ضمن القطاع الذي ينشط فيه المقترض.` },
+          { num: `02`, name: `الأوضاع الاقتصادية والتنظيمية`, desc: `رصد القرارات والمؤشرات العامة التي تحكم شروط المنح والتسعير والأجل.` }
+        ]
+      }
+    };
+
+    var lgTypesData = {
+      bid: {
+        title: `خطاب الضمان الابتدائي (<bdi dir="ltr">Bid Bond L/G</bdi>)`,
+        desc: `يصدره البنك لصالح الجهة طارحة المناقصة لضمان جدية العميل المتقدم للعطاء والتزامه بالتعاقد في حال رسو المناقصة عليه.`
+      },
+      advance: {
+        title: `خطاب ضمان الدفعة المقدمة (<bdi dir="ltr">Down-payment L/G</bdi>)`,
+        desc: `يضمن للمستفيد استرداد قيمة الدفعة المقدمة التي دفعها للعميل في حال عدم تنفيذ الأعمال أو التوريدات المتفق عليها.`
+      },
+      performance: {
+        title: `خطاب ضمان حسن الأداء / النهائي (<bdi dir="ltr">Performance Bond</bdi>)`,
+        desc: `يضمن للمستفيد قيام العميل بتنفيذ بنود العقد بالكامل وبالمواصفات والجودة المتفق عليها حتى تمام التسليم.`
+      },
+      counter: {
+        title: `خطاب الضمان المقابل (<bdi dir="ltr">Counter L/G</bdi>)`,
+        desc: `تعهد يصدره بنك العميل لصالح بنك آخر (غالباً في بلد المستفيد) ليقوم البنك الآخر بدوره بإصدار خطاب الضمان المحلي للمستفيد.`
+      }
+    };
+
+    var jointModesData = {
+      open: {
+        title: `مرحلة فتح الحساب المشترك`,
+        desc: `عند فتح الحساب المشترك (بين فردين أو أكثر: أقارب، أصحاب، عائلة، أو أزواج) لا بد من <strong>توقيع جميع المستفيدين</strong> لإتمام التأسيس.`
+      },
+      together: {
+        title: `التوقيع على الاستخدام: مجتمعين`,
+        desc: `يشترط في هذه الحالة <strong>حضور وتوقيع أصحاب الحساب معاً</strong> لإجراء عمليات السحب أو التصرف في الحساب، مما يعزز الرقابة المتبادلة.`
+      },
+      separate: {
+        title: `التوقيع على الاستخدام: منفردين`,
+        desc: `يُسمح في هذه الحالة لأي من أطراف الحساب المشترك <strong>بالتوقيع والاستخدام منفرداً</strong> دون اشتراط توقيع بقية المستفيدين.`
+      }
+    };
+
+    var tradeMethodsData = {
+      advance: {
+        title: `1. الدفع المقدم (<bdi dir="ltr">Advance Payment</bdi>)`,
+        exporterPct: 95,
+        exporterLabel: `مرتفع جداً`,
+        importerPct: 15,
+        importerLabel: `منخفض`,
+        desc: `يقوم المستورد بتحويل قيمة البضاعة إلى المُصدّر قبل شحنها، مما يمنح المُصدّر أقصى درجات الأمان الائتماني، بينما يتحمل المستورد مخاطر التأخر في الشحن أو عدم مطابقة المواصفات.`
+      },
+      lc: {
+        title: `2. الاعتمادات المستندية (<bdi dir="ltr">Documentary L/Cs</bdi>)`,
+        exporterPct: 75,
+        exporterLabel: `مرتفع ومؤمّن مصرفياً`,
+        importerPct: 75,
+        importerLabel: `مرتفع ومؤمّن مستندياً`,
+        desc: `تعهد مصرفي يحمي الطرفين معاً: يضمن للمُصدّر السداد (بالاطلاع أو مؤجل السداد) عند تقديم مستندات مطابقة، ويضمن للمستورد عدم دفع القيمة إلا بعد تحقق الشروط المستندية للشحن.`
+      },
+      collection: {
+        title: `3. التحصيلات المستندية (<bdi dir="ltr">Documentary Collections</bdi>)`,
+        exporterPct: 45,
+        exporterLabel: `متوسط (دون تعهد بنك بالدفع)`,
+        importerPct: 65,
+        importerLabel: `متوسط إلى مرتفع`,
+        desc: `تتوسط البنوك في تسليم المستندات مقابل الدفع أو القبول (عبر التحصيل النظيف أو التحصيل المستندي)، لكن البنك لا يُصدر تعهداً شخصياً بالدفع كما في الاعتماد المستندي.`
+      },
+      open: {
+        title: `4. الحساب المفتوح (<bdi dir="ltr">Open Account</bdi>)`,
+        exporterPct: 15,
+        exporterLabel: `منخفض`,
+        importerPct: 95,
+        importerLabel: `مرتفع جداً`,
+        desc: `يشحن المُصدّر البضاعة ويرسل مستنداتها مباشرة إلى المستورد على أن يتم السداد لاحقاً في موعد متفق عليه؛ وهو الأكثر ملاءمة للمستورد والأعلى مخاطرة على المُصدّر.`
+      }
+    };
+
+    var scenariosList = [
+      {
+        id: `sc1`,
+        question: `1. عميل أودع شهادة إيداع ويرغب في استرداد قيمتها بعد مرور 4 أشهر فقط من تاريخ الإيداع؛ ما القرار المصرفي الصحيح؟`,
+        options: [
+          { text: `السماح بالاسترداد فوراً من دون أي خصم`, correct: false },
+          { text: `عدم السماح بالاسترداد لأن الشهادة لا تُسترد قبل مرور 6 أشهر من الإيداع`, correct: true },
+          { text: `تحويل الشهادة إلى حساب مشترك واستردادها`, correct: false }
+        ],
+        explanation: `وفق قواعد شهادات الإيداع، لا يستطيع العميل استرداد الشهادة قبل 6 أشهر من الإيداع، وبعد انقضاء هذه المدة يخضع الاسترداد لخصم طبقاً لجدول الاسترداد المعتمد.`
+      },
+      {
+        id: `sc2`,
+        question: `2. قدّم المستفيد مطالبة بصرف خطاب ضمان «تحت الطلب» خلال فترة سريانه (<bdi dir="ltr">Validity</bdi>)، لكن العميل طالب الإصدار اعترض وطلب وقف الدفع؛ كيف يتصرف البنك؟`,
+        options: [
+          { text: `يدفع البنك المبلغ النقدي المحدد للمستفيد عند أول طلب دون الالتفات لمعارضة العميل`, correct: true },
+          { text: `يجمّد البنك المبلغ حتى ينتهي النزاع بين العميل والمستفيد`, correct: false },
+          { text: `يرفض الدفع لأن العميل اعترض على الصرف`, correct: false }
+        ],
+        explanation: `خطاب الضمان تحت الطلب هو تعهد مكتوب بدفع مبلغ نقدي محدد للمستفيد عند أول طلب دون الالتفات لأي معارضة من العميل أو أي شخص آخر، شريطة تقديم المطالبة خلال فترة السريان.`
+      },
+      {
+        id: `sc3`,
+        question: `3. وسيط تجاري يريد إتمام صفقة بين مشترٍ وبائع (منتج) دون أن يعرف أحدهما الآخر مع تحقيق هامش ربح بين السعرين؛ أي أداة أنسب؟`,
+        options: [
+          { text: `اعتماد مستندي قابل للتحويل (<bdi dir="ltr">Transferable L/C</bdi>)`, correct: true },
+          { text: `خطاب ضمان ابتدائي (<bdi dir="ltr">Bid Bond</bdi>)`, correct: false },
+          { text: `تحصيل نظيف فقط`, correct: false }
+        ],
+        explanation: `الاعتماد القابل للتحويل يُمكّن الوسيط من طلب تحويل الاعتماد المفتوح لصالحه إلى المستفيد الثاني (المنتج) دون أن يعرف المشتري والبائع بعضهما مع احتفاظ الوسيط بهامش الربح.`
+      },
+      {
+        id: `sc4`,
+        question: `4. في الاعتماد المستندي غير التراكمي (<bdi dir="ltr">Non-Cumulative</bdi>)، إذا تبقى جزء غير مشحون من الشحنة الأولى؛ ماذا يحدث له في الشحنة اللاحقة؟`,
+        options: [
+          { text: `يُرحّل ويُضاف تلقائياً إلى رصيد الشحنة اللاحقة`, correct: false },
+          { text: `لا يُؤخذ ولا يُضاف المبلغ المتبقي إلى أي شحنة لاحقة`, correct: true },
+          { text: `يتحول إلى قرض طويل الأجل تلقائياً`, correct: false }
+        ],
+        explanation: `الاعتماد غير التراكمي (<bdi dir="ltr">Non-Cumulative</bdi>) يعني تحديداً أنه لا يأخذ المبالغ المتبقية من أي شحنة سابقة لتُضاف على أي شحنة لاحقة.`
+      }
+    ];
+
+    var userScenarioAnswers = {};
+
+    function selectCreditPattern(key) {
+      var data = creditPatternsData[key];
+      if (!data) return;
+
+      var keys = [`personal`, `commercial`, `banking`];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById(`btn-credit-` + keys[i]);
+        if (btn) {
+          var active = keys[i] === key;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      }
+
+      var panel = document.getElementById(`credit-detail-panel`);
+      if (!panel) return;
+      var itemsHtml = ``;
+      for (var j = 0; j < data.points.length; j++) {
+        itemsHtml += `<li style="margin-bottom: var(--space-xs);">` + data.points[j] + `</li>`;
+      }
+
+      panel.innerHTML = `
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+          <h3>` + data.title + `</h3>
+          <span class="stamp-tag">` + data.badge + `</span>
+        </div>
+        <p style="margin: 0 0 var(--space-md) 0;">` + data.summary + `</p>
+        <ul style="margin: 0; padding-inline-start: var(--space-lg); color: var(--on-surface);">` + itemsHtml + `</ul>
+      `;
+    }
+
+    function selectFiveC(key) {
+      var data = fiveCsData[key];
+      if (!data) return;
+
+      var keys = [`character`, `capacity`, `capital`, `collaterals`, `conditions`];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var node = document.getElementById(`node-` + k);
+        if (node) node.classList.toggle(`is-active`, k === key);
+        var pill = document.getElementById(`pill-` + k);
+        if (pill) pill.classList.toggle(`is-active`, k === key);
+      }
+
+      var detail = document.getElementById(`five-c-detail`);
+      if (!detail) return;
+      var listHtml = ``;
+      for (var j = 0; j < data.channels.length; j++) {
+        var ch = data.channels[j];
+        listHtml += `
+          <li class="inquiry-item">
+            <span class="num-index" style="color: var(--tertiary);">` + ch.num + `</span>
+            <div>
+              <strong>` + ch.name + `:</strong>
+              <span>` + ch.desc + `</span>
+            </div>
+          </li>
+        `;
+      }
+
+      detail.innerHTML = `
+        <h3>` + data.title + `</h3>
+        <p style="margin: 0 0 var(--space-md) 0;">` + data.lead + `</p>
+        <div class="figure-label" style="border-bottom: var(--hairline); padding-bottom: var(--space-xs);">محاور الفحص والتحري</div>
+        <ul class="inquiry-list">` + listHtml + `</ul>
+      `;
+    }
+
+    function selectLgType(key) {
+      var data = lgTypesData[key];
+      if (!data) return;
+
+      var keys = [`bid`, `advance`, `performance`, `counter`];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById(`btn-lg-` + keys[i]);
+        if (btn) {
+          var active = keys[i] === key;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      }
+
+      var box = document.getElementById(`lg-detail-box`);
+      if (!box) return;
+      box.innerHTML = `<strong>` + data.title + `</strong><p style="margin: var(--space-xs) 0 0 0;">` + data.desc + `</p>`;
+    }
+
+    function evaluateDemandLg() {
+      var valEl = document.getElementById(`lg-validity-select`);
+      var objEl = document.getElementById(`lg-objection-select`);
+      var resEl = document.getElementById(`lg-demand-result`);
+      if (!valEl || !objEl || !resEl) return;
+
+      var isValid = valEl.value === `valid`;
+      var clientObjects = objEl.value === `objects`;
+
+      if (isValid) {
+        resEl.className = `status-note positive`;
+        var objText = clientObjects
+          ? `رغم اعتراض العميل طالب الإصدار، لا يلتفت البنك لأي معارضة من العميل أو غيره.`
+          : `وبعدم وجود معارضة، يكتمل المسار بسلاسة.`;
+        resEl.innerHTML = `<strong>القرار المصرفي: يلتزم البنك بالدفع فوراً للمستفيد عند أول طلب.</strong><p style="margin: var(--space-xs) 0 0 0;">طالما قُدّمت المطالبة خلال فترة السريان (<bdi dir="ltr">Validity</bdi>)، ` + objText + `</p>`;
+      } else {
+        resEl.className = `status-note error`;
+        resEl.innerHTML = `<strong>القرار المصرفي: لا يلتزم البنك بالصرف لانتهاء فترة السريان.</strong><p style="margin: var(--space-xs) 0 0 0;">يشترط خطاب الضمان تحت الطلب تقديم المطالبة خلال فترة سريان الضمان (<bdi dir="ltr">Validity</bdi>) لنشوء التزام الدفع.</p>`;
+      }
+    }
+
+    function selectJointMode(mode) {
+      var data = jointModesData[mode];
+      if (!data) return;
+
+      var modes = [`open`, `together`, `separate`];
+      for (var i = 0; i < modes.length; i++) {
+        var btn = document.getElementById(`btn-joint-` + modes[i]);
+        if (btn) btn.classList.toggle(`is-active`, modes[i] === mode);
+      }
+
+      var box = document.getElementById(`joint-mode-box`);
+      if (!box) return;
+      box.innerHTML = `<strong>` + data.title + `</strong><p style="margin: var(--space-xs) 0 0 0;">` + data.desc + `</p>`;
+    }
+
+    function syncCdAmountFromSlider(val) {
+      var num = document.getElementById(`cd-amount-num`);
+      if (num) num.value = val;
+      updateCdCalculator();
+    }
+
+    function syncCdAmountFromNumber(val) {
+      var slider = document.getElementById(`cd-amount-slider`);
+      var parsed = parseFloat(val);
+      if (slider && !isNaN(parsed)) {
+        slider.value = Math.min(1000000, Math.max(10000, parsed));
+      }
+      updateCdCalculator();
+    }
+
+    function syncCdRateFromSlider(val) {
+      var num = document.getElementById(`cd-rate-num`);
+      if (num) num.value = val;
+      updateCdCalculator();
+    }
+
+    function syncCdRateFromNumber(val) {
+      var slider = document.getElementById(`cd-rate-slider`);
+      var parsed = parseFloat(val);
+      if (slider && !isNaN(parsed)) {
+        slider.value = Math.min(30, Math.max(5, parsed));
+      }
+      updateCdCalculator();
+    }
+
+    function syncCdMonthsFromSlider(val) {
+      var num = document.getElementById(`cd-months-num`);
+      if (num) num.value = val;
+      updateCdCalculator();
+    }
+
+    function syncCdMonthsFromNumber(val) {
+      var slider = document.getElementById(`cd-months-slider`);
+      var parsed = parseFloat(val);
+      if (slider && !isNaN(parsed)) {
+        slider.value = Math.min(36, Math.max(1, parsed));
+      }
+      updateCdCalculator();
+    }
+
+    function updateCdCalculator() {
+      var amountEl = document.getElementById(`cd-amount-num`);
+      var rateEl = document.getElementById(`cd-rate-num`);
+      var monthsEl = document.getElementById(`cd-months-num`);
+      var freqEl = document.getElementById(`cd-freq-select`);
+
+      if (!amountEl || !rateEl || !monthsEl || !freqEl) return;
+
+      var amount = Math.max(0, parseFloat(amountEl.value) || 0);
+      var rate = Math.max(0, parseFloat(rateEl.value) || 0);
+      var months = Math.max(1, parseInt(monthsEl.value, 10) || 1);
+      var freq = freqEl.value;
+
+      var maxLoan = amount * 0.90;
+      var loanRate = rate + 2;
+
+      var divisor = 12;
+      var freqLabel = `يُضاف شهرياً`;
+      if (freq === `quarterly`) {
+        divisor = 4;
+        freqLabel = `يُضاف ربع سنوي`;
+      } else if (freq === `semiannual`) {
+        divisor = 2;
+        freqLabel = `يُضاف نصف سنوي`;
+      } else if (freq === `annual`) {
+        divisor = 1;
+        freqLabel = `يُضاف سنوياً`;
+      }
+
+      var periodicReturn = (amount * (rate / 100)) / divisor;
+
+      var maxLoanEl = document.getElementById(`cd-max-loan`);
+      var loanRateNoteEl = document.getElementById(`cd-loan-rate-note`);
+      var periodicReturnEl = document.getElementById(`cd-periodic-return`);
+      var freqNoteEl = document.getElementById(`cd-freq-note`);
+      var redemptionEl = document.getElementById(`cd-redemption-status`);
+
+      if (maxLoanEl) maxLoanEl.textContent = Math.round(maxLoan).toLocaleString(`en-US`);
+      if (loanRateNoteEl) loanRateNoteEl.innerHTML = `سعر فائدة الاقتراض: <bdi dir="ltr">` + loanRate.toFixed(1) + `%</bdi> (+2% فوق المستحق)`;
+      if (periodicReturnEl) periodicReturnEl.textContent = Math.round(periodicReturn).toLocaleString(`en-US`);
+      if (freqNoteEl) freqNoteEl.textContent = freqLabel + ` (فائدة ثابتة أو متغيرة)`;
+
+      if (redemptionEl) {
+        if (months < 6) {
+          redemptionEl.className = `status-note error`;
+          redemptionEl.innerHTML = `<strong>حالة الاسترداد بعد ` + months + ` أشهر: غير مسموح بالاسترداد.</strong><p style="margin: var(--space-xs) 0 0 0;">لا يستطيع العميل استرداد شهادة الإيداع قبل مرور 6 أشهر كاملة من تاريخ الإيداع، لكن يمكنه الاقتراض بضمانها حتى 90% بسعر فائدة أعلى بـ 2% من المستحق.</p>`;
+        } else {
+          redemptionEl.className = `status-note positive`;
+          redemptionEl.innerHTML = `<strong>حالة الاسترداد بعد ` + months + ` شهراً: الاسترداد متاح بخصم استرداد.</strong><p style="margin: var(--space-xs) 0 0 0;">بمرور 6 أشهر فأكثر يمكن الاسترداد، ويخضع العميل عند الاسترداد المبكر لخصم طبقاً لجدول الاسترداد المعتمد لدى البنك.</p>`;
+        }
+      }
+    }
+
+    function selectTradeMethod(key) {
+      var data = tradeMethodsData[key];
+      if (!data) return;
+
+      var keys = [`advance`, `lc`, `collection`, `open`];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById(`btn-pay-` + keys[i]);
+        if (btn) {
+          var active = keys[i] === key;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      }
+
+      var detail = document.getElementById(`trade-method-detail`);
+      if (detail) {
+        detail.innerHTML = `
+          <h3>` + data.title + `</h3>
+          <p style="margin: 0;">` + data.desc + `</p>
+        `;
+      }
+
+      var expMeter = document.getElementById(`exporter-meter`);
+      var impMeter = document.getElementById(`importer-meter`);
+      var expLabel = document.getElementById(`exporter-safety-label`);
+      var impLabel = document.getElementById(`importer-safety-label`);
+
+      if (expMeter) expMeter.style.width = data.exporterPct + `%`;
+      if (impMeter) impMeter.style.width = data.importerPct + `%`;
+      if (expLabel) expLabel.textContent = data.exporterLabel;
+      if (impLabel) impLabel.textContent = data.importerLabel;
+    }
+
+    function renderScenarios() {
+      var container = document.getElementById(`scenario-container`);
+      if (!container) return;
+
+      var html = ``;
+      var correctCount = 0;
+
+      for (var i = 0; i < scenariosList.length; i++) {
+        var sc = scenariosList[i];
+        var chosenIdx = userScenarioAnswers[sc.id];
+        var hasAnswered = typeof chosenIdx === `number`;
+
+        var optionsHtml = ``;
+        for (var j = 0; j < sc.options.length; j++) {
+          var opt = sc.options[j];
+          var cls = `option-btn`;
+          if (hasAnswered) {
+            if (j === chosenIdx && opt.correct) {
+              cls += ` selected-correct`;
+              correctCount++;
+            } else if (j === chosenIdx && !opt.correct) {
+              cls += ` selected-wrong`;
+            } else if (opt.correct) {
+              cls += ` selected-correct`;
+            }
+          }
+          optionsHtml += `<button type="button" class="` + cls + `" onclick="answerScenario('` + sc.id + `', ` + j + `)">` + opt.text + `</button>`;
+        }
+
+        var feedbackHtml = ``;
+        if (hasAnswered) {
+          var isRight = sc.options[chosenIdx] && sc.options[chosenIdx].correct;
+          feedbackHtml = `
+            <div class="status-note ` + (isRight ? `positive` : `error`) + `" aria-live="polite">
+              <strong>` + (isRight ? `إجابة دقيقة.` : `راجع القاعدة المصرفية:`) + `</strong>
+              <p style="margin: var(--space-xs) 0 0 0;">` + sc.explanation + `</p>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="scenario-card">
+            <h3 style="font-family: var(--font-headline); font-weight: 700; margin: 0; color: var(--primary);">` + sc.question + `</h3>
+            <div class="scenario-options">` + optionsHtml + `</div>
+            ` + feedbackHtml + `
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      var scoreEl = document.getElementById(`quiz-score-readout`);
+      if (scoreEl) {
+        scoreEl.textContent = `النتيجة الحالية: ` + correctCount + ` من ` + scenariosList.length + ` إجابات صحيحة`;
+      }
+    }
+
+    function answerScenario(scId, optionIndex) {
+      userScenarioAnswers[scId] = optionIndex;
+      renderScenarios();
+    }
+
+    function resetScenarios(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مرة أخرى للتأكيد`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `إعادة ضبط الاختبار`;
+      }
+      userScenarioAnswers = {};
+      renderScenarios();
+    }
+
+    function initKeyboardSvgNodes() {
+      var nodes = [`character`, `capacity`, `capital`, `collaterals`, `conditions`];
+      for (var i = 0; i < nodes.length; i++) {
+        (function(k) {
+          var el = document.getElementById(`node-` + k);
+          if (el) {
+            el.addEventListener(`keydown`, function(e) {
+              if (e.key === `Enter` || e.key === ` `) {
+                e.preventDefault();
+                selectFiveC(k);
+              }
+            });
+          }
+        })(nodes[i]);
+      }
+    }
+
+    function initScrollReveals() {
+      var sections = document.querySelectorAll(`.reveal-on-scroll`);
+      if (!(`IntersectionObserver` in window)) {
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].classList.add(`is-visible`);
+        }
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries, obs) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (var j = 0; j < sections.length; j++) {
+        observer.observe(sections[j]);
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      selectCreditPattern(`personal`);
+      selectFiveC(`character`);
+      selectLgType(`bid`);
+      evaluateDemandLg();
+      selectJointMode(`open`);
+      updateCdCalculator();
+      selectTradeMethod(`advance`);
+      renderScenarios();
+      initKeyboardSvgNodes();
+      initScrollReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
